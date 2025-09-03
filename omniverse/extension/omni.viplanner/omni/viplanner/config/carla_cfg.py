@@ -40,7 +40,7 @@ class TerrainSceneCfg(InteractiveSceneCfg):
             dynamic_friction=1.0,
         ),
         # NOTE: this path should be absolute to load the textures correctly
-        usd_path="${USER_PATH_TO_USD}/carla.usd",
+        usd_path="/home/captain/workspace/carla_data/carla.usd",
         groundplane=True,
         cw_config_file=os.path.join(DATA_DIR, "town01", "cw_multiply_cfg.yml"),
         sem_mesh_to_class_map=os.path.join(DATA_DIR, "town01", "keyword_mapping.yml"),
@@ -113,6 +113,8 @@ class ViPlannerCarlaCfg(ViPlannerBaseCfg):
     def __post_init__(self):
         """Post initialization."""
         super().__post_init__()
+        # Speed up simulation to 2x (more stable than 10x)
+        self.sim.dt = 0.01  # 2x faster than default 0.005
         # adapt viewer
         self.viewer.eye = (133, 127.5, 8.5)
         self.viewer.lookat = (125.5, 120, 1.0)
